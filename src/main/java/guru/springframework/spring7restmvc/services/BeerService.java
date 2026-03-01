@@ -17,5 +17,5 @@ public interface BeerService {
 
     void deleteById(UUID beerId);
 
-    void patchBeerById(UUID beerId, Beer beer);
+    void patchBeerById(java.util.UUID beerId, Beer beer);
 }
