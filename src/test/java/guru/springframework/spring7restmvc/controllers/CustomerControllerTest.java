@@ -20,6 +20,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
+import static guru.springframework.spring7restmvc.controllers.BeerController.BEER_PATH_ID;
 import static guru.springframework.spring7restmvc.controllers.CustomerController.CUSTOMER_PATH;
 import static guru.springframework.spring7restmvc.controllers.CustomerController.CUSTOMER_PATH_ID;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
@@ -133,6 +134,14 @@ class CustomerControllerTest {
                     .andExpect(status().isOk())
                     .andExpect(content().contentType(MediaType.APPLICATION_JSON))
                     .andExpect(jsonPath("$.length()", is(3)));
+    }
+
+    @Test
+    void getCustomerByIdNotFound() throws Exception {
+        given(customerService.getCustomerById(any(UUID.class))).willThrow(NotFoundException.class);
+
+        mockMvc.perform(get(CUSTOMER_PATH_ID, UUID.randomUUID()))
+                .andExpect(status().isNotFound());
     }
 
     @Test
