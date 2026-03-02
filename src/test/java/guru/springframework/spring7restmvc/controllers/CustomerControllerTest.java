@@ -38,14 +38,17 @@ class CustomerControllerTest {
 
     CustomerServiceImpl customerServiceImpl;
 
+    @Captor
+    ArgumentCaptor<UUID> uuidArgumentCaptor;
+
+    @Captor
+    ArgumentCaptor<Customer> customerArgumentCaptor;
+
     @BeforeEach
     void setUp() {
 
         customerServiceImpl = new CustomerServiceImpl();
     }
-
-    @Captor
-    ArgumentCaptor<UUID> uuidArgumentCaptor;
 
     @Test
     void testDeleteCustomer() throws Exception {
