@@ -1,5 +1,6 @@
 package guru.springframework.spring7restmvc.model;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -16,9 +17,15 @@ import java.util.UUID;
 @Data
 public class Customer {
 
+    @JsonProperty("id")
     private UUID id;
+
+    @JsonProperty("version")
     private Integer version;
+
+    @JsonProperty("customerName")
     private String customerName;
+
     private LocalDateTime createdDate;
     private LocalDateTime lastModifiedDate;
 }
