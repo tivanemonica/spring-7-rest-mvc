@@ -21,6 +21,7 @@ import java.util.Map;
 import java.util.UUID;
 
 import static guru.springframework.spring7restmvc.controllers.CustomerController.CUSTOMER_PATH;
+import static guru.springframework.spring7restmvc.controllers.CustomerController.CUSTOMER_PATH_ID;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 import static org.hamcrest.core.Is.is;
 import static org.mockito.ArgumentMatchers.any;
@@ -64,7 +65,7 @@ class CustomerControllerTest {
         Map<String, Object> customerMap = new HashMap<>();
         customerMap.put("customerName", "New Name");
 
-        mockMvc.perform(patch( CUSTOMER_PATH + "/" + customer.getId())
+        mockMvc.perform(patch( CUSTOMER_PATH_ID, customer.getId())
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(objectMapper.writeValueAsString(customerMap)))
                 .andExpect(status().isNoContent());
@@ -80,7 +81,7 @@ class CustomerControllerTest {
 
         Customer customer = customerServiceImpl.getAllCustomers().get(0);
 
-        mockMvc.perform(delete( CUSTOMER_PATH + "/" + customer.getId())
+        mockMvc.perform(delete( CUSTOMER_PATH_ID, customer.getId())
                 .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isNoContent());
 
@@ -93,7 +94,7 @@ class CustomerControllerTest {
     void testUpdateCustomer() throws Exception {
         Customer customer = customerServiceImpl.getAllCustomers().get(0);
 
-        mockMvc.perform(put( CUSTOMER_PATH + "/" + customer.getId())
+        mockMvc.perform(put( CUSTOMER_PATH_ID, customer.getId())
                 .accept(MediaType.APPLICATION_JSON)
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(objectMapper.writeValueAsString(customer)))
@@ -141,7 +142,7 @@ class CustomerControllerTest {
 
         given(customerService.getCustomerById(customer.getId())).willReturn(customer);
 
-        mockMvc.perform(get( CUSTOMER_PATH + "/" + customer.getId())
+        mockMvc.perform(get( CUSTOMER_PATH_ID, customer.getId())
                 .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(content().contentType(MediaType.APPLICATION_JSON))
